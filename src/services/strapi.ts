@@ -1,5 +1,5 @@
 // @ts-ignore
-const STRAPI_URL = window._env_?.API_URL || 'http://localhost:1337';
+const STRAPI_URL = import.meta.env.VITE_API_URL || 'http://localhost:1337';
 const API_URL = `${STRAPI_URL}/api`;
 
 // Helper to build full media URL
