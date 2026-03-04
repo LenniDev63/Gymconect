@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "workouts",
+  "info": {
+    "singularName": "workout",
+    "pluralName": "workouts",
+    "displayName": "workout"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "text",
+      "required": true
+    },
+    "day_of_week": {
+      "type": "enumeration",
+      "enum": [
+        "Segunda-Feira",
+        "Terça-Feira",
+        "Quarta-Feira",
+        "Quinta-Feira",
+        "Sexta-Feira",
+        "Sábado",
+        "Domingo"
+      ]
+    },
+    "level": {
+      "type": "enumeration",
+      "enum": [
+        "Iniciante",
+        "Intermediário",
+        "Avançado"
+      ]
+    },
+    "notes": {
+      "type": "richtext"
+    },
+    "student": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::student.student",
+      "inversedBy": "workouts"
+    },
+    "workout_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::workout-item.workout-item",
+      "mappedBy": "workout"
+    }
+  }
+}

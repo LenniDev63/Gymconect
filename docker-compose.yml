@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: flex-trainer-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DATABASE_USERNAME:-strapi}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-strapi}
+      POSTGRES_DB: ${DATABASE_NAME:-strapi}
+    volumes:
+      - ./backend/data/postgres:/var/lib/postgresql/data
+    networks:
+      - flex-net
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U strapi -d strapi" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: flex-trainer-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: ./backend/.env
+    environment:
+      - NODE_ENV=production
+      - DATABASE_CLIENT=postgres
+      - DATABASE_HOST=db
+      - DATABASE_PORT=5432
+      - DATABASE_NAME=${DATABASE_NAME:-strapi}
+      - DATABASE_USERNAME=${DATABASE_USERNAME:-strapi}
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-strapi}
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./backend/public/uploads:/opt/app/public/uploads
+    networks:
+      - flex-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flex-trainer-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    environment:
+      - API_URL=http://localhost:1337 # Em produção real, este é o domínio mapeado
+    depends_on:
+      - backend
+    networks:
+      - flex-net
+
+networks:
+  flex-net:
+    driver: bridge

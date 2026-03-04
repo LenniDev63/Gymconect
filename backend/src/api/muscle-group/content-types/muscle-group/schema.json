@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "muscle_groups",
+  "info": {
+    "singularName": "muscle-group",
+    "pluralName": "muscle-groups",
+    "displayName": "Muscle Group"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "musculo": {
+      "type": "string",
+      "required": true
+    },
+    "exercises": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::exercise.exercise",
+      "mappedBy": "muscle_group"
+    }
+  }
+}

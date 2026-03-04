@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 20 20% 98%;
+    --foreground: 20 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 10% 10%;
+
+    --primary: 219 54% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 219 54% 95%;
+    --secondary-foreground: 215 100% 39%;
+
+    --muted: 20 15% 95%;
+    --muted-foreground: 20 10% 45%;
+
+    --accent: 219 54% 95%;
+    --accent-foreground: 215 100% 39%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 20 20% 90%;
+    --input: 20 20% 90%;
+    --ring: 219 54% 53%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 219 54% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 219 54% 95%;
+    --sidebar-accent-foreground: 215 100% 39%;
+    --sidebar-border: 20 20% 90%;
+    --sidebar-ring: 219 54% 53%;
+
+    /* Custom fitness app tokens - Orange/Coral theme */
+    --fitness-primary: 219 54% 53%;
+    --fitness-primary-light: 219 54% 95%;
+    --fitness-primary-dark: 215 100% 39%;
+    --fitness-coral: 219 54% 53%;
+    --fitness-coral-light: 219 54% 95%;
+    --fitness-gray: 20 10% 45%;
+    --fitness-gray-light: 20 15% 97%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(219 54% 53%), hsl(215 100% 39%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(20 20% 99%));
+    
+    /* Shadows */
+    --shadow-card: 0 8px 32px -4px hsl(220 20% 20% / 0.05);
+    --shadow-card-hover: 0 12px 48px -8px hsl(220 20% 20% / 0.10);
+    --shadow-button: 0 4px 14px -2px hsl(219 54% 53% / 0.35);
+    --shadow-nav: 0 -4px 20px -4px hsl(20 20% 20% / 0.08);
+  }
+
+  .dark {
+    --background: 220 14% 12%;
+    --foreground: 20 10% 95%;
+
+    --card: 220 16% 16%;
+    --card-foreground: 20 10% 95%;
+
+    --popover: 220 16% 16%;
+    --popover-foreground: 20 10% 95%;
+
+    --primary: 219 54% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 16% 22%;
+    --secondary-foreground: 212 77% 65%;
+
+    --muted: 220 16% 22%;
+    --muted-foreground: 20 10% 60%;
+
+    --accent: 220 16% 22%;
+    --accent-foreground: 212 77% 65%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 16% 22%;
+    --input: 220 16% 22%;
+    --ring: 219 54% 53%;
+
+    --sidebar-background: 220 14% 12%;
+    --sidebar-foreground: 20 10% 90%;
+    --sidebar-primary: 219 54% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 16% 22%;
+    --sidebar-accent-foreground: 212 77% 65%;
+    --sidebar-border: 220 16% 22%;
+    --sidebar-ring: 219 54% 53%;
+
+    --fitness-primary: 219 54% 53%;
+    --fitness-primary-light: 220 16% 22%;
+    --fitness-primary-dark: 212 77% 65%;
+    --fitness-coral: 219 54% 53%;
+    --fitness-coral-light: 220 16% 22%;
+    --fitness-gray: 20 10% 60%;
+    --fitness-gray-light: 20 15% 12%;
+    
+    --shadow-card: 0 8px 32px -4px hsl(0 0% 0% / 0.4);
+    --shadow-card-hover: 0 12px 48px -8px hsl(0 0% 0% / 0.6);
+    --shadow-button: 0 4px 14px -2px hsl(219 54% 53% / 0.35);
+    --shadow-nav: 0 -4px 20px -4px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .fitness-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-4 shadow-[var(--shadow-card)] transition-all duration-300 hover:border-border hover:shadow-[var(--shadow-card-hover)];
+  }
+
+  .fitness-card:hover {
+    @apply shadow-[var(--shadow-card-hover)];
+  }
+
+  .fitness-stat-card {
+    @apply fitness-card flex flex-col gap-2;
+  }
+
+  .fitness-button-primary {
+    @apply bg-primary/90 backdrop-blur-md border border-white/20 text-primary-foreground rounded-2xl px-6 py-3.5 font-semibold shadow-[0_4px_24px_-4px_hsl(var(----primary)/0.4)] transition-all duration-300 hover:bg-primary hover:shadow-[0_8px_32px_-4px_hsl(var(--primary)/0.6)] active:scale-[0.98];
+  }
+
+  .fitness-button-secondary {
+    @apply bg-secondary text-secondary-foreground rounded-xl px-6 py-3 font-medium transition-all duration-200 hover:bg-accent active:scale-[0.98];
+  }
+
+  .fitness-button-ghost {
+    @apply text-muted-foreground rounded-xl px-4 py-2 font-medium transition-all duration-200 hover:bg-muted hover:text-foreground;
+  }
+
+  .fitness-button-outline {
+    @apply border border-border bg-transparent text-foreground rounded-xl px-6 py-3 font-medium transition-all duration-200 hover:bg-muted active:scale-[0.98];
+  }
+
+  .fitness-button-danger-outline {
+    @apply border border-destructive bg-transparent text-destructive rounded-xl px-6 py-3 font-medium transition-all duration-200 hover:bg-destructive/10 active:scale-[0.98];
+  }
+
+  .fitness-input {
+    @apply w-full bg-muted/50 border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200;
+  }
+
+  .fitness-label {
+    @apply text-sm font-medium text-foreground mb-1.5 block;
+  }
+
+  .fitness-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .fitness-badge-primary {
+    @apply fitness-badge bg-accent text-accent-foreground;
+  }
+
+  .fitness-badge-warning {
+    @apply fitness-badge bg-warning/15 text-warning;
+  }
+
+  .fitness-badge-success {
+    @apply fitness-badge bg-success/15 text-success;
+  }
+
+  .fitness-badge-destructive {
+    @apply fitness-badge bg-destructive/15 text-destructive;
+  }
+
+  .fitness-nav-item {
+    @apply flex flex-col items-center gap-1 py-2 text-muted-foreground transition-colors duration-200 text-center;
+  }
+
+  .fitness-nav-item span {
+    @apply text-[10px] sm:text-xs truncate w-full px-1;
+  }
+
+  .fitness-nav-item.active {
+    @apply text-primary;
+  }
+
+  .fitness-avatar {
+    @apply rounded-full object-cover border-2 border-accent;
+  }
+
+  .fitness-section-title {
+    @apply text-lg font-bold text-foreground;
+  }
+
+  .fitness-page-title {
+    @apply text-2xl font-bold text-foreground;
+  }
+
+  .safe-area-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-area-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}

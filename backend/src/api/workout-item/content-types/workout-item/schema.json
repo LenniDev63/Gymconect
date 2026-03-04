@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "workout_items",
+  "info": {
+    "singularName": "workout-item",
+    "pluralName": "workout-items",
+    "displayName": "workout_item"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "series": {
+      "type": "integer"
+    },
+    "repeticoes": {
+      "type": "string"
+    },
+    "descanso": {
+      "type": "integer"
+    },
+    "exercise": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::exercise.exercise",
+      "inversedBy": "workout_items"
+    },
+    "workout": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::workout.workout",
+      "inversedBy": "workout_items"
+    }
+  }
+}

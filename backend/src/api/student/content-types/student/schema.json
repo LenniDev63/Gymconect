@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "students",
+  "info": {
+    "singularName": "student",
+    "pluralName": "students",
+    "displayName": "student"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "text",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    },
+    "birthDate": {
+      "type": "date",
+      "required": true
+    },
+    "telephone": {
+      "type": "biginteger"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "avatar": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "slug": {
+      "type": "uid"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "student"
+    },
+    "workouts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::workout.workout",
+      "mappedBy": "student"
+    }
+  }
+}

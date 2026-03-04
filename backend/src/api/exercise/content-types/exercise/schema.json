@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "exercises",
+  "info": {
+    "singularName": "exercise",
+    "pluralName": "exercises",
+    "displayName": " Exercise"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Name": {
+      "type": "text",
+      "required": true
+    },
+    "videoUrl": {
+      "type": "text"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "muscle_group": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::muscle-group.muscle-group",
+      "inversedBy": "exercises"
+    },
+    "workout_items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::workout-item.workout-item",
+      "mappedBy": "exercise"
+    }
+  }
+}
