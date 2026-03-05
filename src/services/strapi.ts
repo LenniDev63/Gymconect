@@ -52,11 +52,29 @@ export async function strapiLogin(identifier: string, password: string) {
 }
 
 export async function strapiRegister(username: string, email: string, password: string, role_type: string) {
-    const data = await strapiRequest<{ jwt: string; user: any }>('/auth/local/register', {
+    const payload = { username, email, password, role_type };
+    console.log('📝 Tentando registrar com:', payload);
+
+    const response = await fetch(`${API_URL}/auth/local/register`, {
         method: 'POST',
-        body: JSON.stringify({ username, email, password, role_type }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
     });
-    localStorage.setItem('strapi_jwt', data.jwt);
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        console.error('❌ Erro no Strapi:', data);
+        const message = data.error?.message || 'Erro ao criar conta';
+        const details = data.error?.details?.errors ?
+            JSON.stringify(data.error.details.errors) :
+            (data.error?.details ? JSON.stringify(data.error.details) : '');
+        throw new Error(`${message} ${details}`);
+    }
+
+    if (data.jwt) {
+        localStorage.setItem('strapi_jwt', data.jwt);
+    }
     return data;
 }
 
