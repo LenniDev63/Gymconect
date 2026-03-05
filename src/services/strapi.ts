@@ -2,6 +2,11 @@
 const STRAPI_URL = import.meta.env.VITE_API_URL || 'http://localhost:1337';
 const API_URL = `${STRAPI_URL}/api`;
 
+console.log('🚀 API Configurada em:', API_URL);
+if (STRAPI_URL.includes('localhost')) {
+    console.warn('⚠️ ATENÇÃO: O App ainda está tentando usar o localhost!');
+}
+
 // Helper to build full media URL
 export function getStrapiMediaUrl(url: string | null | undefined): string | null {
     if (!url) return null;
