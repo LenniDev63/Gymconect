@@ -19,6 +19,8 @@ const ExerciseLibrary = lazy(() => import("./pages/trainer/ExerciseLibrary"));
 const StudentsPage = lazy(() => import("./pages/trainer/StudentsPage"));
 const StudentWorkoutsPage = lazy(() => import("./pages/trainer/StudentWorkoutsPage"));
 const MessagesPage = lazy(() => import("./pages/trainer/MessagesPage"));
+const ChatWithStudentPage = lazy(() => import("./pages/trainer/ChatWithStudentPage"));
+
 const TrainerProfilePage = lazy(() => import("./pages/trainer/TrainerProfilePage"));
 const EditProfilePage = lazy(() => import("./pages/trainer/EditProfilePage"));
 const PrivacySecurityPage = lazy(() => import("./pages/trainer/PrivacySecurityPage"));
@@ -58,6 +60,8 @@ function AppRoutes() {
           <Route path="students/:studentId/workouts" element={<StudentWorkoutsPage />} />
           <Route path="students/:studentId/progress" element={<StudentProgressPage />} />
           <Route path="messages" element={<MessagesPage />} />
+          <Route path="chat/:userId" element={<ChatWithStudentPage />} />
+
           <Route path="profile" element={<TrainerProfilePage />} />
           <Route path="profile/edit" element={<EditProfilePage />} />
           <Route path="profile/privacy" element={<PrivacySecurityPage />} />
