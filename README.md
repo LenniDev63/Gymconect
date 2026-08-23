@@ -1,10 +1,10 @@
-# Flex Trainer Lab (GymConnect) 🏋️‍♂️
+# Flex Trainer Lab (GymConnect v2)
 
-O **Flex Trainer Lab** é uma plataforma completa para gestão de treinos e alunos, construída com uma arquitetura moderna, escalável e pronta para produção.
+O **Flex Trainer Lab** é uma plataforma completa para gestão de treinos e alunos, construída com uma arquitetura moderna, escalável e pronta para produção. e mais um projeto similar a outros que fiz antes mas agora em outra Stack usando um CMS no backend (strapi)
 
 ---
 
-## 🚀 Stack Tecnológica
+## Tech Stack
 
 - **Frontend**: React + Vite + Tailwind CSS + GSAP (Animações).
 - **Backend**: Strapi 5 (Headless CMS) + TypeScript.
@@ -14,9 +14,9 @@ O **Flex Trainer Lab** é uma plataforma completa para gestão de treinos e alun
 
 ---
 
-## 📦 Como Rodar o Projeto (Modo Produção/Docker)
+## Como Rodar o Projeto (Modo Produção/Docker)
 
-Este é o modo recomendado para testar o ambiente de deploy real.
+Este é o modo recomendado para testar , mas usano o pnpm... Mas de todo forma o Docker será necessario.
 
 1. **Pré-requisitos**:
    - Docker e Docker Compose instalados.
@@ -28,7 +28,7 @@ Este é o modo recomendado para testar o ambiente de deploy real.
    ```
 
 3. **Acessar os serviços**:
-   - **Frontend**: [http://localhost](http://localhost)
+   - **Frontend**: [http://localhost](http://localhost3001) ou [http://localhost](http://localhost8001) 
    - **Strapi Admin**: [http://localhost:1337/admin](http://localhost:1337/admin)
 
 ---
@@ -48,7 +48,7 @@ Após subir o Docker pela primeira vez, você precisa configurar os cargos e per
 
 ---
 
-## 💻 Desenvolvimento Local (Sem Docker)
+## Desenvolvimento Local (Sem Docker)
 
 Se preferir rodar sem containers para um desenvolvimento mais rápido:
 
@@ -68,7 +68,7 @@ npm run dev
 
 ---
 
-## 🔐 Variáveis de Ambiente
+## Variáveis de Ambiente
 
 O projeto utiliza um sistema de injeção de variáveis em tempo de execução para o Docker.
 Confira o arquivo `.env.example` na pasta `backend` para os segredos necessários:
